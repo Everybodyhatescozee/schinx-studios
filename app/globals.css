@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark theme (default) */
+  --bg: #C8C4C0;
+  --panel: #D8D4D0;
+  --border: #A8A4A0;
+  --text: #2A2724;
+  --muted: #5A5754;
+  --accent: #C65A1E;
+  --accent2: #5F7F68;
+  /* Aliases for backward compatibility */
+  --orange: var(--accent);
+  --green: var(--accent2);
+  --highlight: var(--accent);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #E8E6E4;
+  --panel: #F0EEEC;
+  --border: #D0CEC8;
+  --text: #2A2724;
+  --muted: #5A5754;
+  --accent: #C65A1E;
+  --accent2: #5F7F68;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  perspective: 1200px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', 'Courier', monospace, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+              color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth theme transitions for main elements */
+main {
+  transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+              color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal scroll during transitions */
+#__next,
+[data-nextjs-scroll-focus-boundary] {
+  overflow-x: hidden;
+}
+
+/* Grunge texture overlay */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(198, 90, 30, 0.03) 2px,
+      rgba(198, 90, 30, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(95, 127, 104, 0.03) 2px,
+      rgba(95, 127, 104, 0.03) 4px
+    );
+  mix-blend-mode: overlay;
+}
+
+/* Grunge noise texture */
+.scanline-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='6' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.15'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Typography - Newspaper + Pop Style */
+h1 {
+  font-size: clamp(3rem, 12vw, 10rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  text-shadow: 3px 3px 0px rgba(198, 90, 30, 0.25), 
+               -1px -1px 0px rgba(95, 127, 104, 0.15);
+}
+
+h2 {
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  text-shadow: 2px 2px 0px rgba(198, 90, 30, 0.2),
+               -1px -1px 0px rgba(95, 127, 104, 0.1);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-family: 'Arial Black', sans-serif;
+  text-shadow: 2px 2px 0px rgba(198, 90, 30, 0.2),
+               -1px -1px 0px rgba(95, 127, 104, 0.1);
+}
+
+/* Utilities */
+.text-gradient {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(198, 90, 30, 0.6),
+              0 0 40px rgba(198, 90, 30, 0.5),
+              0 0 80px rgba(198, 90, 30, 0.3),
+              0 0 120px rgba(95, 127, 104, 0.3),
+              inset 0 0 20px rgba(198, 90, 30, 0.2);
+}
+
+.border-glow {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(198, 90, 30, 0.6),
+              0 0 30px rgba(198, 90, 30, 0.4),
+              inset 0 0 10px rgba(198, 90, 30, 0.3);
+}
+
+.text-glow {
+  text-shadow: 2px 2px 0px rgba(198, 90, 30, 0.3),
+               -1px -1px 0px rgba(95, 127, 104, 0.2);
+}
+
+.text-glow-green {
+  text-shadow: 2px 2px 0px rgba(95, 127, 104, 0.3),
+               -1px -1px 0px rgba(198, 90, 30, 0.2);
+}
+
+/* Grunge elements */
+.grunge-border {
+  position: relative;
+}
+
+.grunge-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, var(--orange), var(--green));
+  z-index: -1;
+  filter: blur(1px) contrast(2);
+}
+
+/* Newspaper column style */
+.newspaper-text {
+  column-count: 2;
+  column-gap: 2rem;
+  text-align: justify;
+}
+
+@media (max-width: 768px) {
+  .newspaper-text {
+    column-count: 1;
+  }
+}
+
+/* Pop art halftone effect */
+.halftone {
+  background-image: 
+    radial-gradient(circle, var(--orange) 1px, transparent 1px),
+    radial-gradient(circle, var(--green) 1px, transparent 1px);
+  background-size: 20px 20px, 15px 15px;
+  background-position: 0 0, 10px 10px;
+}
